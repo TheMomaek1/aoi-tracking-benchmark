@@ -1,0 +1,20 @@
+{
+  "frames": 5836,
+  "opencv": "5.1.0",
+  "machine": "AMD64",
+  "threads": 1,
+  "fps": {
+    "notebook/CamShift": 380.2,
+    "notebook/Optical flow": 184.3,
+    "notebook/Kalman": 613.3,
+    "notebook/Binarized": 165.8,
+    "notebook/CSRT": 30.9,
+    "corrected/Static box": 9325662.9,
+    "corrected/CamShift": 1089.9,
+    "corrected/Optical flow": 97.3,
+    "corrected/Kalman": 502.1,
+    "corrected/Binarized": 537.9,
+    "corrected/CSRT": 31.3,
+    "corrected/NanoTrack": 128.0
+  }
+}
