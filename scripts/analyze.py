@@ -159,20 +159,20 @@ def plot_annotation(results):
     lines = [("Interpolation only", GRAY, next(iter(results.values()))["scores"]["interpolation"])]
     lines += [(f"{t}, both ways", c, results[t]["scores"]["both ways"])
               for t, c in (("CSRT", BLUE), ("NanoTrack", ORANGE)) if t in results]
-    for label, colour, s in lines:
+    for label, color, s in lines:
         mean, low, high = (np.array([s[str(k)][q] for k in SHARES]) for q in ("mean", "low", "high"))
-        ax.fill_between(x, low, high, color=colour, alpha=0.10, lw=0)
-        ax.plot(x, mean, color=colour, lw=2, marker="o", ms=8, mec="white", mew=1.5)
+        ax.fill_between(x, low, high, color=color, alpha=0.10, lw=0)
+        ax.plot(x, mean, color=color, lw=2, marker="o", ms=8, mec="white", mew=1.5)
         ax.text(x[0] - 0.07, mean[0], f"{mean[0]:.2f}", ha="right", va="center", fontsize=9.5, color=INK)
     handles = [plt.Line2D([], [], color=c, lw=2, marker="o", ms=7, label=n) for n, c, _ in lines[::-1]]
     ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=10)
     ax.set_xticks(x, [f"{s:.0%}" for s in SHARES])
     ax.set_ylim(0, 1)
     ax.set_xlim(-0.35, len(SHARES) - 0.85)
-    ax.set_xlabel("Share of frames labelled by hand", color=MUTED)
+    ax.set_xlabel("Share of frames labeled by hand", color=MUTED)
     style(ax)
     title(fig, "A tracker helps most when labels are few",
-          "Mean IoU on frames nobody labelled, 45 test videos, with 95% intervals")
+          "Mean IoU on frames nobody labeled, 45 test videos, with 95% intervals")
     fig.savefig(FIGURES / "labels.png", dpi=170)
     plt.close(fig)
 

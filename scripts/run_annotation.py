@@ -28,7 +28,7 @@ CANDIDATES = ("forward", "backward", "average", "line")
 
 
 def measure(segments, truth):
-    """One row per unlabelled frame: IoU of each candidate, agreement, position, gap."""
+    """One row per unlabeled frame: IoU of each candidate, agreement, position, gap."""
     rows = []
     for s in segments:
         inside = truth[s.a + 1:s.b]

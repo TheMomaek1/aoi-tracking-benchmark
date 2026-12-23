@@ -1,7 +1,7 @@
 """Label a few frames, let a tracker fill in the rest.
 
 The report proposed this pipeline and left it untested. A person labels some frames.
-Between each pair of neighbouring labels, one tracker runs forward from the first and
+Between each pair of neighboring labels, one tracker runs forward from the first and
 another runs backward from the second. Where the two agree, their average is the
 annotation. Where they disagree, at least one is wrong, and no ground truth is needed
 to notice: that is where the next label goes.
@@ -38,7 +38,7 @@ def interpolate(keys, labels, n):
 
 
 def propagate(make_tracker, frames, start, stop, polygon):
-    """Track from the labelled frame `start` up to, not including, `stop`."""
+    """Track from the labeled frame `start` up to, not including, `stop`."""
     direction = 1 if stop > start else -1
     out = []
     if abs(stop - start) > 1:
@@ -120,7 +120,7 @@ def segment_keys(segments):
 
 
 def track_both_ways(make_tracker, frames, keys, labels):
-    """One segment for each pair of neighbouring labels."""
+    """One segment for each pair of neighboring labels."""
     return [Segment(make_tracker, frames, a, b, labels) for a, b in zip(keys, keys[1:])]
 
 
@@ -128,7 +128,7 @@ def ask_where_unsure(make_tracker, frames, budgets, labels):
     """Spend labels one at a time on the segment whose two tracks disagree the most.
 
     Returns {budget: segments}. Each budget extends the previous one, as it would for a
-    person who keeps labelling until the result is good enough.
+    person who keeps labeling until the result is good enough.
     """
     n = len(frames)
     segments = track_both_ways(make_tracker, frames, [0, n - 1], labels)

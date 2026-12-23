@@ -9,7 +9,7 @@ class CSRT(BoxTracker):
     """OpenCV's channel and spatial reliability correlation filter.
 
     Against the notebook version, only the wrapping differs: it starts from an
-    equal-area box and carries the labelled shape along. The notebook started from the
+    equal-area box and carries the labeled shape along. The notebook started from the
     full bounding box and returned an upright box.
     """
 
@@ -24,8 +24,8 @@ class CSRT(BoxTracker):
         if ok:
             found = np.array(found, float)
             scale = found[2:] / self.cv_box0[2:]
-            centre = found[:2] + found[2:] / 2
+            center = found[:2] + found[2:] / 2
             offset = self.start_box[:2] + self.start_box[2:] / 2 - self.cv_box0[:2] - self.cv_box0[2:] / 2
             size = self.start_box[2:] * scale
-            self.box = np.array([*(centre + offset * scale - size / 2), *size])
+            self.box = np.array([*(center + offset * scale - size / 2), *size])
         return self.box

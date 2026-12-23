@@ -19,8 +19,8 @@ class OpticalFlow(Tracker):
 
     def _detect(self, gray):
         mask = np.zeros_like(gray)
-        centre = self.polygon.mean(0)
-        inner = centre + 0.9 * (self.polygon - centre)
+        center = self.polygon.mean(0)
+        inner = center + 0.9 * (self.polygon - center)
         cv2.fillConvexPoly(mask, np.int32(np.round(inner)), 255)
         pts = cv2.goodFeaturesToTrack(gray, 200, 0.01, 3, mask=mask)
         return np.empty((0, 1, 2), np.float32) if pts is None else pts.reshape(-1, 1, 2)

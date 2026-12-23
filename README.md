@@ -1,11 +1,11 @@
 # Tracking moving areas of interest without training
 
-Eye-tracking studies need to know where an object of interest is in every frame of a video. Drawing its outline by hand takes hours, and training a detector needs labelled data and often a GPU. This project asks how far trackers that need no training can go on [VOT2018](https://www.votchallenge.net/vot2018/) (60 videos, 21,356 frames), and how a person and a tracker can best share the work.
+Eye-tracking studies need to know where an object of interest is in every frame of a video. Drawing its outline by hand takes hours, and training a detector needs labeled data and often a GPU. This project asks how far trackers that need no training can go on [VOT2018](https://www.votchallenge.net/vot2018/) (60 videos, 21,356 frames), and how a person and a tracker can best share the work.
 
 **Findings**
 
 - **On its own, no training-free tracker is good enough.** CSRT is the best of them, at 0.29 mean IoU. A 1.8 MB pretrained network, NanoTrack, reaches 0.42 and runs four times as fast on the same CPU.
-- **With a person in the loop, a tracker saves about half the labels.** CSRT with 5% of frames labelled scores 0.70, against 0.68 for interpolating between labels on 10% of frames.
+- **With a person in the loop, a tracker saves about half the labels.** CSRT with 5% of frames labeled scores 0.70, against 0.68 for interpolating between labels on 10% of frames. The person is simulated here.
 - **Choosing labels cleverly adds little.** Asking for the next label where the tracker looks lost gains about 0.01 at most over spacing the labels evenly.
 
 It began as my final project for MIT 6.S058. This repository is a version rebuilt in December 2026: the original notebook became a tested package, several bugs were fixed, and the human-in-the-loop pipeline that the report only proposed was built and measured.
@@ -41,11 +41,11 @@ Speed is for one thread of an Intel Core i9-14900K. AUC and the share of frames 
 3. Where the two agree, their average becomes the annotation.
 4. Where they disagree, the track that started from the nearer label is used.
 
-![Quality against the share of labelled frames](figures/labels.png)
+![Quality against the share of labeled frames](figures/labels.png)
 
-Mean IoU on the frames that nobody labelled:
+Mean IoU on the frames that nobody labeled:
 
-| Frames labelled | 1% | 2% | 5% | 10% | 20% |
+| Frames labeled | 1% | 2% | 5% | 10% | 20% |
 |---|---|---|---|---|---|
 | Interpolation | 0.269 | 0.401 | 0.568 | 0.681 | 0.767 |
 | CSRT, forward only | 0.436 | 0.518 | 0.626 | 0.690 | 0.749 |
@@ -65,11 +65,11 @@ How this was measured: the ground truth stands in for the person. The rule for c
 | Optical flow | The position was rounded down on every frame, so the box crept up and to the left | Position kept in floats; shift, rotation and scale fitted with RANSAC; points checked forward and backward |
 | Binarized matching | The reference shape was the *largest* contour touching the target, often background, and only bright objects could be found | Uses the contour that best covers the target, searches near it, and handles dark and bright objects |
 | Kalman filter | Every template match was trusted equally, however poor | Weak matches count for less, and very weak ones are skipped |
-| CamShift | The colour model ignored the background, and the window could grow without limit | Colours shared with the background are discounted, and size changes are bounded |
+| CamShift | The color model ignored the background, and the window could grow without limit | Colors shared with the background are discounted, and size changes are bounded |
 | CSRT | Started from the full bounding box of a tilted target and returned an upright box | Starts from an equal-area box and keeps the target's tilt |
-| Interpolation | Frames after the last labelled one were given their true outline for free | The last frame counts as a label, and corners are matched before averaging |
+| Interpolation | Frames after the last labeled one were given their true outline for free | The last frame counts as a label, and corners are matched before averaging |
 
-The notebook's trackers are kept unchanged in [`trackers/notebook.py`](aoi_tracking/trackers/notebook.py). Run again here, they give the report's accuracy to four decimals, except CSRT, which scores 0.2713 where the report has 0.2667. The report's interpolation baseline, with every 5th frame labelled, scores 0.810, or 0.815 with the fix. Both count the labelled frames too.
+The notebook's trackers are kept unchanged in [`trackers/notebook.py`](aoi_tracking/trackers/notebook.py). Run again here, they give the report's accuracy to four decimals, except CSRT, which scores 0.2713 where the report has 0.2667. The report's interpolation baseline, with every 5th frame labeled, scores 0.810, or 0.815 with the fix. Both count the labeled frames too.
 
 ## Run it
 

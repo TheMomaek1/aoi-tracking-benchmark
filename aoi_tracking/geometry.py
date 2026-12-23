@@ -36,7 +36,7 @@ def polygon_area(polygon):
 
 
 def equal_area_box(polygon):
-    """Axis-aligned box with the polygon's centre, area and bounding-box aspect ratio.
+    """Axis-aligned box with the polygon's center, area and bounding-box aspect ratio.
 
     A rotated target fills only part of its bounding box. This box holds less
     background, which gives a tracker a cleaner first look at the target. The VOT
@@ -64,8 +64,8 @@ def align_corners(polygon, reference):
     the same corner in both. Annotations do not promise that.
     """
     orders = [np.roll(p, s, axis=0) for p in (polygon, polygon[::-1]) for s in range(4)]
-    centred = reference - reference.mean(0)
-    return min(orders, key=lambda p: ((p - p.mean(0) - centred) ** 2).sum())
+    centered = reference - reference.mean(0)
+    return min(orders, key=lambda p: ((p - p.mean(0) - centered) ** 2).sum())
 
 
 def clip_box(box, shape):

@@ -9,7 +9,7 @@ class KalmanTemplate(BoxTracker):
     """Template matching, smoothed by a constant-velocity Kalman filter.
 
     Against the notebook version:
-    * The search is centred on the filter's prediction, not on the last box.
+    * The search is centered on the filter's prediction, not on the last box.
     * A poor match counts for less, and a very poor one is ignored, so the box coasts
       through an occlusion. The notebook trusted every match equally.
     * The template is matched at three scales and the state is kept in floats.
@@ -30,13 +30,13 @@ class KalmanTemplate(BoxTracker):
         self.Q = np.diag([1, 1, 0.25, 0.25]) * (0.03 * unit) ** 2
         self.r = (0.02 * unit) ** 2
 
-    def _match(self, gray, centre):
-        best = (-1.0, centre, self.scale)
+    def _match(self, gray, center):
+        best = (-1.0, center, self.scale)
         reach = np.maximum(self.size0 * self.scale, 24)
         for s in (0.97, 1.0, 1.03):
             s = float(np.clip(self.scale * s, 0.4, 2.5))
             size = np.array(self.template.shape[::-1]) * s
-            box = [*(centre + self.offset * s - size / 2 - reach), *(size + 2 * reach)]
+            box = [*(center + self.offset * s - size / 2 - reach), *(size + 2 * reach)]
             x, y, w, h = clip_box(box, gray.shape)
             # Resize to the exact template size so that the peak maps back precisely.
             tw, th = np.maximum(np.round(np.array(self.template.shape[::-1]) * self.shrink), 4).astype(int)
