@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aoi-tracking"
+version = "1.0.0"
+description = "Benchmark of training-free trackers for moving areas of interest, with a label-saving annotation pipeline"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "opencv-contrib-python>=4.8", "shapely>=2.0", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["aoi_tracking*"]

@@ -1,0 +1,1253 @@
+{
+  "timestamp": "2026-05-08T23:21:03.576154",
+  "dataset": "VOT2018",
+  "results": [
+    {
+      "tracker": "CamShift",
+      "mean_iou": 0.0535,
+      "auc": 0.0656,
+      "fps": 403.45,
+      "n_sequences": 60
+    },
+    {
+      "tracker": "OpticalFlow",
+      "mean_iou": 0.0501,
+      "auc": 0.0705,
+      "fps": 247.16,
+      "n_sequences": 60
+    },
+    {
+      "tracker": "Kalman",
+      "mean_iou": 0.1415,
+      "auc": 0.1582,
+      "fps": 247.07,
+      "n_sequences": 60
+    },
+    {
+      "tracker": "Binarized",
+      "mean_iou": 0.0138,
+      "auc": 0.0378,
+      "fps": 279.12,
+      "n_sequences": 60
+    },
+    {
+      "tracker": "InterpolationBaseline_K5",
+      "mean_iou": 0.8097,
+      "auc": 0.8098,
+      "fps": 73617.66,
+      "n_sequences": 60
+    }
+  ],
+  "per_sequence": {
+    "CamShift": {
+      "ants1": {
+        "mean_iou": 0.009,
+        "fps": 215.37
+      },
+      "ants3": {
+        "mean_iou": 0.0297,
+        "fps": 241.19
+      },
+      "bag": {
+        "mean_iou": 0.0135,
+        "fps": 883.42
+      },
+      "ball1": {
+        "mean_iou": 0.5213,
+        "fps": 265.26
+      },
+      "ball2": {
+        "mean_iou": 0.0031,
+        "fps": 243.92
+      },
+      "basketball": {
+        "mean_iou": 0.0184,
+        "fps": 666.99
+      },
+      "birds1": {
+        "mean_iou": 0.0037,
+        "fps": 201.57
+      },
+      "blanket": {
+        "mean_iou": 0.5397,
+        "fps": 1390.21
+      },
+      "bmx": {
+        "mean_iou": 0.0242,
+        "fps": 249.88
+      },
+      "bolt1": {
+        "mean_iou": 0.0139,
+        "fps": 637.81
+      },
+      "bolt2": {
+        "mean_iou": 0.013,
+        "fps": 946.54
+      },
+      "book": {
+        "mean_iou": 0.4802,
+        "fps": 608.19
+      },
+      "butterfly": {
+        "mean_iou": 0.0059,
+        "fps": 614.4
+      },
+      "car1": {
+        "mean_iou": 0.0432,
+        "fps": 477.95
+      },
+      "conduction1": {
+        "mean_iou": 0.0088,
+        "fps": 239.13
+      },
+      "crabs1": {
+        "mean_iou": 0.0139,
+        "fps": 182.35
+      },
+      "crossing": {
+        "mean_iou": 0.0092,
+        "fps": 198.77
+      },
+      "dinosaur": {
+        "mean_iou": 0.0698,
+        "fps": 1456.77
+      },
+      "drone_across": {
+        "mean_iou": 0.0022,
+        "fps": 243.77
+      },
+      "drone_flip": {
+        "mean_iou": 0.0064,
+        "fps": 229.64
+      },
+      "drone1": {
+        "mean_iou": 0.001,
+        "fps": 232.71
+      },
+      "fernando": {
+        "mean_iou": 0.028,
+        "fps": 579.33
+      },
+      "fish1": {
+        "mean_iou": 0.0107,
+        "fps": 914.5
+      },
+      "fish2": {
+        "mean_iou": 0.0109,
+        "fps": 623.15
+      },
+      "fish3": {
+        "mean_iou": 0.0447,
+        "fps": 728.52
+      },
+      "flamingo1": {
+        "mean_iou": 0.0077,
+        "fps": 243.98
+      },
+      "frisbee": {
+        "mean_iou": 0.0086,
+        "fps": 117.17
+      },
+      "girl": {
+        "mean_iou": 0.0121,
+        "fps": 572.66
+      },
+      "glove": {
+        "mean_iou": 0.0484,
+        "fps": 567.51
+      },
+      "godfather": {
+        "mean_iou": 0.0078,
+        "fps": 1123.2
+      },
+      "graduate": {
+        "mean_iou": 0.0485,
+        "fps": 969.74
+      },
+      "gymnastics1": {
+        "mean_iou": 0.0579,
+        "fps": 1569.29
+      },
+      "gymnastics2": {
+        "mean_iou": 0.1487,
+        "fps": 212.87
+      },
+      "gymnastics3": {
+        "mean_iou": 0.0185,
+        "fps": 239.59
+      },
+      "hand": {
+        "mean_iou": 0.0502,
+        "fps": 1070.01
+      },
+      "handball1": {
+        "mean_iou": 0.001,
+        "fps": 1206.95
+      },
+      "handball2": {
+        "mean_iou": 0.0569,
+        "fps": 458.52
+      },
+      "helicopter": {
+        "mean_iou": 0.3796,
+        "fps": 553.05
+      },
+      "iceskater1": {
+        "mean_iou": 0.0387,
+        "fps": 1104.54
+      },
+      "iceskater2": {
+        "mean_iou": 0.0171,
+        "fps": 772.69
+      },
+      "leaves": {
+        "mean_iou": 0.012,
+        "fps": 228.97
+      },
+      "matrix": {
+        "mean_iou": 0.0459,
+        "fps": 473.18
+      },
+      "motocross1": {
+        "mean_iou": 0.0555,
+        "fps": 726.59
+      },
+      "motocross2": {
+        "mean_iou": 0.0025,
+        "fps": 236.24
+      },
+      "nature": {
+        "mean_iou": 0.0281,
+        "fps": 448.48
+      },
+      "pedestrian1": {
+        "mean_iou": 0.0039,
+        "fps": 1380.37
+      },
+      "rabbit": {
+        "mean_iou": 0.0189,
+        "fps": 521.65
+      },
+      "racing": {
+        "mean_iou": 0.0347,
+        "fps": 653.85
+      },
+      "road": {
+        "mean_iou": 0.0145,
+        "fps": 275.47
+      },
+      "shaking": {
+        "mean_iou": 0.0262,
+        "fps": 616.99
+      },
+      "sheep": {
+        "mean_iou": 0.0266,
+        "fps": 777.92
+      },
+      "singer2": {
+        "mean_iou": 0.0821,
+        "fps": 588.95
+      },
+      "singer3": {
+        "mean_iou": 0.2426,
+        "fps": 343.12
+      },
+      "soccer1": {
+        "mean_iou": 0.1073,
+        "fps": 553.04
+      },
+      "soccer2": {
+        "mean_iou": 0.0121,
+        "fps": 234.49
+      },
+      "soldier": {
+        "mean_iou": 0.0175,
+        "fps": 195.66
+      },
+      "tiger": {
+        "mean_iou": 0.128,
+        "fps": 610.36
+      },
+      "traffic": {
+        "mean_iou": 0.0032,
+        "fps": 247.51
+      },
+      "wiper": {
+        "mean_iou": 0.0211,
+        "fps": 491.66
+      },
+      "zebrafish1": {
+        "mean_iou": 0.0014,
+        "fps": 90.65
+      }
+    },
+    "OpticalFlow": {
+      "ants1": {
+        "mean_iou": 0.0579,
+        "fps": 140.6
+      },
+      "ants3": {
+        "mean_iou": 0.0332,
+        "fps": 323.73
+      },
+      "bag": {
+        "mean_iou": 0.1829,
+        "fps": 1189.57
+      },
+      "ball1": {
+        "mean_iou": 0.1517,
+        "fps": 70.8
+      },
+      "ball2": {
+        "mean_iou": 0.0199,
+        "fps": 76.2
+      },
+      "basketball": {
+        "mean_iou": 0.0235,
+        "fps": 1282.72
+      },
+      "birds1": {
+        "mean_iou": 0.0007,
+        "fps": 70.69
+      },
+      "blanket": {
+        "mean_iou": 0.0548,
+        "fps": 602.25
+      },
+      "bmx": {
+        "mean_iou": 0.2998,
+        "fps": 601.13
+      },
+      "bolt1": {
+        "mean_iou": 0.0074,
+        "fps": 258.94
+      },
+      "bolt2": {
+        "mean_iou": 0.008,
+        "fps": 387.04
+      },
+      "book": {
+        "mean_iou": 0.0186,
+        "fps": 1194.4
+      },
+      "butterfly": {
+        "mean_iou": 0.0278,
+        "fps": 1170.91
+      },
+      "car1": {
+        "mean_iou": 0.0556,
+        "fps": 1082.31
+      },
+      "conduction1": {
+        "mean_iou": 0.0319,
+        "fps": 77.0
+      },
+      "crabs1": {
+        "mean_iou": 0.0141,
+        "fps": 699.22
+      },
+      "crossing": {
+        "mean_iou": 0.3932,
+        "fps": 656.82
+      },
+      "dinosaur": {
+        "mean_iou": 0.1054,
+        "fps": 1619.42
+      },
+      "drone_across": {
+        "mean_iou": 0.0252,
+        "fps": 417.6
+      },
+      "drone_flip": {
+        "mean_iou": 0.0224,
+        "fps": 78.71
+      },
+      "drone1": {
+        "mean_iou": 0.017,
+        "fps": 79.93
+      },
+      "fernando": {
+        "mean_iou": 0.1691,
+        "fps": 1156.93
+      },
+      "fish1": {
+        "mean_iou": 0.0252,
+        "fps": 338.83
+      },
+      "fish2": {
+        "mean_iou": 0.0191,
+        "fps": 1218.08
+      },
+      "fish3": {
+        "mean_iou": 0.0376,
+        "fps": 1332.37
+      },
+      "flamingo1": {
+        "mean_iou": 0.0131,
+        "fps": 148.81
+      },
+      "frisbee": {
+        "mean_iou": 0.0233,
+        "fps": 328.57
+      },
+      "girl": {
+        "mean_iou": 0.0221,
+        "fps": 646.16
+      },
+      "glove": {
+        "mean_iou": 0.0853,
+        "fps": 298.16
+      },
+      "godfather": {
+        "mean_iou": 0.025,
+        "fps": 472.58
+      },
+      "graduate": {
+        "mean_iou": 0.0172,
+        "fps": 417.92
+      },
+      "gymnastics1": {
+        "mean_iou": 0.0298,
+        "fps": 1113.94
+      },
+      "gymnastics2": {
+        "mean_iou": 0.0787,
+        "fps": 242.15
+      },
+      "gymnastics3": {
+        "mean_iou": 0.0655,
+        "fps": 294.1
+      },
+      "hand": {
+        "mean_iou": 0.0575,
+        "fps": 636.8
+      },
+      "handball1": {
+        "mean_iou": 0.0117,
+        "fps": 457.28
+      },
+      "handball2": {
+        "mean_iou": 0.0511,
+        "fps": 1065.9
+      },
+      "helicopter": {
+        "mean_iou": 0.1199,
+        "fps": 707.67
+      },
+      "iceskater1": {
+        "mean_iou": 0.0317,
+        "fps": 721.21
+      },
+      "iceskater2": {
+        "mean_iou": 0.0724,
+        "fps": 876.33
+      },
+      "leaves": {
+        "mean_iou": 0.0155,
+        "fps": 74.6
+      },
+      "matrix": {
+        "mean_iou": 0.0055,
+        "fps": 226.56
+      },
+      "motocross1": {
+        "mean_iou": 0.1551,
+        "fps": 1199.61
+      },
+      "motocross2": {
+        "mean_iou": 0.3802,
+        "fps": 639.75
+      },
+      "nature": {
+        "mean_iou": 0.0266,
+        "fps": 934.36
+      },
+      "pedestrian1": {
+        "mean_iou": 0.0193,
+        "fps": 589.32
+      },
+      "rabbit": {
+        "mean_iou": 0.0961,
+        "fps": 196.63
+      },
+      "racing": {
+        "mean_iou": 0.1044,
+        "fps": 229.14
+      },
+      "road": {
+        "mean_iou": 0.015,
+        "fps": 80.15
+      },
+      "shaking": {
+        "mean_iou": 0.1456,
+        "fps": 837.86
+      },
+      "sheep": {
+        "mean_iou": 0.0401,
+        "fps": 318.23
+      },
+      "singer2": {
+        "mean_iou": 0.0552,
+        "fps": 1185.9
+      },
+      "singer3": {
+        "mean_iou": 0.0926,
+        "fps": 165.94
+      },
+      "soccer1": {
+        "mean_iou": 0.1034,
+        "fps": 1158.58
+      },
+      "soccer2": {
+        "mean_iou": 0.0237,
+        "fps": 79.91
+      },
+      "soldier": {
+        "mean_iou": 0.1465,
+        "fps": 714.11
+      },
+      "tiger": {
+        "mean_iou": 0.0754,
+        "fps": 1014.34
+      },
+      "traffic": {
+        "mean_iou": 0.1033,
+        "fps": 121.09
+      },
+      "wiper": {
+        "mean_iou": 0.0401,
+        "fps": 252.24
+      },
+      "zebrafish1": {
+        "mean_iou": 0.021,
+        "fps": 23.14
+      }
+    },
+    "Kalman": {
+      "ants1": {
+        "mean_iou": 0.0184,
+        "fps": 400.73
+      },
+      "ants3": {
+        "mean_iou": 0.0301,
+        "fps": 330.68
+      },
+      "bag": {
+        "mean_iou": 0.4015,
+        "fps": 133.29
+      },
+      "ball1": {
+        "mean_iou": 0.5672,
+        "fps": 508.48
+      },
+      "ball2": {
+        "mean_iou": 0.0737,
+        "fps": 634.56
+      },
+      "basketball": {
+        "mean_iou": 0.0158,
+        "fps": 285.16
+      },
+      "birds1": {
+        "mean_iou": 0.002,
+        "fps": 433.88
+      },
+      "blanket": {
+        "mean_iou": 0.0924,
+        "fps": 293.95
+      },
+      "bmx": {
+        "mean_iou": 0.2513,
+        "fps": 104.64
+      },
+      "bolt1": {
+        "mean_iou": 0.0078,
+        "fps": 365.21
+      },
+      "bolt2": {
+        "mean_iou": 0.0259,
+        "fps": 326.65
+      },
+      "book": {
+        "mean_iou": 0.0562,
+        "fps": 272.54
+      },
+      "butterfly": {
+        "mean_iou": 0.0266,
+        "fps": 209.92
+      },
+      "car1": {
+        "mean_iou": 0.448,
+        "fps": 125.94
+      },
+      "conduction1": {
+        "mean_iou": 0.3695,
+        "fps": 316.62
+      },
+      "crabs1": {
+        "mean_iou": 0.0347,
+        "fps": 275.41
+      },
+      "crossing": {
+        "mean_iou": 0.4283,
+        "fps": 203.55
+      },
+      "dinosaur": {
+        "mean_iou": 0.1326,
+        "fps": 227.14
+      },
+      "drone_across": {
+        "mean_iou": 0.0281,
+        "fps": 277.05
+      },
+      "drone_flip": {
+        "mean_iou": 0.0112,
+        "fps": 384.91
+      },
+      "drone1": {
+        "mean_iou": 0.023,
+        "fps": 368.1
+      },
+      "fernando": {
+        "mean_iou": 0.3016,
+        "fps": 155.45
+      },
+      "fish1": {
+        "mean_iou": 0.1483,
+        "fps": 457.78
+      },
+      "fish2": {
+        "mean_iou": 0.0213,
+        "fps": 137.4
+      },
+      "fish3": {
+        "mean_iou": 0.2444,
+        "fps": 317.51
+      },
+      "flamingo1": {
+        "mean_iou": 0.0192,
+        "fps": 375.56
+      },
+      "frisbee": {
+        "mean_iou": 0.023,
+        "fps": 302.26
+      },
+      "girl": {
+        "mean_iou": 0.2093,
+        "fps": 196.55
+      },
+      "glove": {
+        "mean_iou": 0.0986,
+        "fps": 358.64
+      },
+      "godfather": {
+        "mean_iou": 0.2741,
+        "fps": 526.76
+      },
+      "graduate": {
+        "mean_iou": 0.0647,
+        "fps": 330.09
+      },
+      "gymnastics1": {
+        "mean_iou": 0.1307,
+        "fps": 336.99
+      },
+      "gymnastics2": {
+        "mean_iou": 0.1999,
+        "fps": 213.69
+      },
+      "gymnastics3": {
+        "mean_iou": 0.1104,
+        "fps": 215.18
+      },
+      "hand": {
+        "mean_iou": 0.0896,
+        "fps": 424.56
+      },
+      "handball1": {
+        "mean_iou": 0.0101,
+        "fps": 601.93
+      },
+      "handball2": {
+        "mean_iou": 0.0606,
+        "fps": 289.12
+      },
+      "helicopter": {
+        "mean_iou": 0.3408,
+        "fps": 118.22
+      },
+      "iceskater1": {
+        "mean_iou": 0.1316,
+        "fps": 243.77
+      },
+      "iceskater2": {
+        "mean_iou": 0.1196,
+        "fps": 171.37
+      },
+      "leaves": {
+        "mean_iou": 0.0175,
+        "fps": 365.69
+      },
+      "matrix": {
+        "mean_iou": 0.0704,
+        "fps": 505.12
+      },
+      "motocross1": {
+        "mean_iou": 0.0631,
+        "fps": 117.53
+      },
+      "motocross2": {
+        "mean_iou": 0.3263,
+        "fps": 64.75
+      },
+      "nature": {
+        "mean_iou": 0.0352,
+        "fps": 172.16
+      },
+      "pedestrian1": {
+        "mean_iou": 0.0702,
+        "fps": 474.38
+      },
+      "rabbit": {
+        "mean_iou": 0.0143,
+        "fps": 409.66
+      },
+      "racing": {
+        "mean_iou": 0.2401,
+        "fps": 448.38
+      },
+      "road": {
+        "mean_iou": 0.0395,
+        "fps": 310.46
+      },
+      "shaking": {
+        "mean_iou": 0.2594,
+        "fps": 323.78
+      },
+      "sheep": {
+        "mean_iou": 0.1383,
+        "fps": 502.28
+      },
+      "singer2": {
+        "mean_iou": 0.2172,
+        "fps": 168.93
+      },
+      "singer3": {
+        "mean_iou": 0.1551,
+        "fps": 316.25
+      },
+      "soccer1": {
+        "mean_iou": 0.0869,
+        "fps": 322.51
+      },
+      "soccer2": {
+        "mean_iou": 0.2237,
+        "fps": 419.83
+      },
+      "soldier": {
+        "mean_iou": 0.2028,
+        "fps": 218.69
+      },
+      "tiger": {
+        "mean_iou": 0.4206,
+        "fps": 297.12
+      },
+      "traffic": {
+        "mean_iou": 0.6013,
+        "fps": 293.1
+      },
+      "wiper": {
+        "mean_iou": 0.2276,
+        "fps": 333.74
+      },
+      "zebrafish1": {
+        "mean_iou": 0.0061,
+        "fps": 420.82
+      }
+    },
+    "Binarized": {
+      "ants1": {
+        "mean_iou": 0.0085,
+        "fps": 169.66
+      },
+      "ants3": {
+        "mean_iou": 0.0039,
+        "fps": 167.05
+      },
+      "bag": {
+        "mean_iou": 0.0152,
+        "fps": 657.61
+      },
+      "ball1": {
+        "mean_iou": 0.0278,
+        "fps": 113.9
+      },
+      "ball2": {
+        "mean_iou": 0.01,
+        "fps": 162.08
+      },
+      "basketball": {
+        "mean_iou": 0.0651,
+        "fps": 291.73
+      },
+      "birds1": {
+        "mean_iou": 0.0013,
+        "fps": 198.68
+      },
+      "blanket": {
+        "mean_iou": 0.0,
+        "fps": 911.17
+      },
+      "bmx": {
+        "mean_iou": 0.0078,
+        "fps": 201.67
+      },
+      "bolt1": {
+        "mean_iou": 0.0016,
+        "fps": 375.62
+      },
+      "bolt2": {
+        "mean_iou": 0.0,
+        "fps": 518.26
+      },
+      "book": {
+        "mean_iou": 0.0017,
+        "fps": 368.49
+      },
+      "butterfly": {
+        "mean_iou": 0.0,
+        "fps": 358.01
+      },
+      "car1": {
+        "mean_iou": 0.0037,
+        "fps": 447.49
+      },
+      "conduction1": {
+        "mean_iou": 0.0026,
+        "fps": 162.27
+      },
+      "crabs1": {
+        "mean_iou": 0.0,
+        "fps": 154.81
+      },
+      "crossing": {
+        "mean_iou": 0.0145,
+        "fps": 228.74
+      },
+      "dinosaur": {
+        "mean_iou": 0.0,
+        "fps": 774.36
+      },
+      "drone_across": {
+        "mean_iou": 0.0023,
+        "fps": 163.25
+      },
+      "drone_flip": {
+        "mean_iou": 0.0,
+        "fps": 176.88
+      },
+      "drone1": {
+        "mean_iou": 0.0014,
+        "fps": 178.89
+      },
+      "fernando": {
+        "mean_iou": 0.0025,
+        "fps": 467.41
+      },
+      "fish1": {
+        "mean_iou": 0.0,
+        "fps": 504.58
+      },
+      "fish2": {
+        "mean_iou": 0.0015,
+        "fps": 366.67
+      },
+      "fish3": {
+        "mean_iou": 0.0067,
+        "fps": 382.01
+      },
+      "flamingo1": {
+        "mean_iou": 0.0031,
+        "fps": 176.5
+      },
+      "frisbee": {
+        "mean_iou": 0.0371,
+        "fps": 73.39
+      },
+      "girl": {
+        "mean_iou": 0.0,
+        "fps": 301.82
+      },
+      "glove": {
+        "mean_iou": 0.0142,
+        "fps": 407.25
+      },
+      "godfather": {
+        "mean_iou": 0.0138,
+        "fps": 543.78
+      },
+      "graduate": {
+        "mean_iou": 0.0,
+        "fps": 605.7
+      },
+      "gymnastics1": {
+        "mean_iou": 0.1615,
+        "fps": 835.0
+      },
+      "gymnastics2": {
+        "mean_iou": 0.0169,
+        "fps": 164.67
+      },
+      "gymnastics3": {
+        "mean_iou": 0.0141,
+        "fps": 107.33
+      },
+      "hand": {
+        "mean_iou": 0.0358,
+        "fps": 988.72
+      },
+      "handball1": {
+        "mean_iou": 0.0027,
+        "fps": 620.02
+      },
+      "handball2": {
+        "mean_iou": 0.0056,
+        "fps": 291.52
+      },
+      "helicopter": {
+        "mean_iou": 0.0,
+        "fps": 355.81
+      },
+      "iceskater1": {
+        "mean_iou": 0.006,
+        "fps": 670.2
+      },
+      "iceskater2": {
+        "mean_iou": 0.0325,
+        "fps": 465.46
+      },
+      "leaves": {
+        "mean_iou": 0.0056,
+        "fps": 168.88
+      },
+      "matrix": {
+        "mean_iou": 0.0215,
+        "fps": 253.29
+      },
+      "motocross1": {
+        "mean_iou": 0.0,
+        "fps": 473.51
+      },
+      "motocross2": {
+        "mean_iou": 0.062,
+        "fps": 194.29
+      },
+      "nature": {
+        "mean_iou": 0.0,
+        "fps": 262.45
+      },
+      "pedestrian1": {
+        "mean_iou": 0.0169,
+        "fps": 640.56
+      },
+      "rabbit": {
+        "mean_iou": 0.0074,
+        "fps": 454.95
+      },
+      "racing": {
+        "mean_iou": 0.0045,
+        "fps": 259.46
+      },
+      "road": {
+        "mean_iou": 0.0282,
+        "fps": 226.31
+      },
+      "shaking": {
+        "mean_iou": 0.0088,
+        "fps": 452.48
+      },
+      "sheep": {
+        "mean_iou": 0.0,
+        "fps": 517.33
+      },
+      "singer2": {
+        "mean_iou": 0.0,
+        "fps": 399.0
+      },
+      "singer3": {
+        "mean_iou": 0.0251,
+        "fps": 376.42
+      },
+      "soccer1": {
+        "mean_iou": 0.01,
+        "fps": 477.08
+      },
+      "soccer2": {
+        "mean_iou": 0.0,
+        "fps": 184.68
+      },
+      "soldier": {
+        "mean_iou": 0.0,
+        "fps": 104.81
+      },
+      "tiger": {
+        "mean_iou": 0.0,
+        "fps": 355.06
+      },
+      "traffic": {
+        "mean_iou": 0.0071,
+        "fps": 120.53
+      },
+      "wiper": {
+        "mean_iou": 0.0657,
+        "fps": 488.52
+      },
+      "zebrafish1": {
+        "mean_iou": 0.0138,
+        "fps": 110.03
+      }
+    },
+    "InterpolationBaseline_K5": {
+      "ants1": {
+        "mean_iou": 0.602,
+        "fps": 66242.82
+      },
+      "ants3": {
+        "mean_iou": 0.6339,
+        "fps": 64432.74
+      },
+      "bag": {
+        "mean_iou": 0.7958,
+        "fps": 85573.64
+      },
+      "ball1": {
+        "mean_iou": 0.617,
+        "fps": 74693.42
+      },
+      "ball2": {
+        "mean_iou": 0.6093,
+        "fps": 70725.5
+      },
+      "basketball": {
+        "mean_iou": 0.8801,
+        "fps": 76613.33
+      },
+      "birds1": {
+        "mean_iou": 0.5122,
+        "fps": 54068.02
+      },
+      "blanket": {
+        "mean_iou": 0.8675,
+        "fps": 96225.54
+      },
+      "bmx": {
+        "mean_iou": 0.8126,
+        "fps": 74885.69
+      },
+      "bolt1": {
+        "mean_iou": 0.7839,
+        "fps": 78074.84
+      },
+      "bolt2": {
+        "mean_iou": 0.7834,
+        "fps": 86035.02
+      },
+      "book": {
+        "mean_iou": 0.6017,
+        "fps": 78345.71
+      },
+      "butterfly": {
+        "mean_iou": 0.7615,
+        "fps": 74458.71
+      },
+      "car1": {
+        "mean_iou": 0.6848,
+        "fps": 72839.24
+      },
+      "conduction1": {
+        "mean_iou": 0.9431,
+        "fps": 70010.15
+      },
+      "crabs1": {
+        "mean_iou": 0.7508,
+        "fps": 71274.09
+      },
+      "crossing": {
+        "mean_iou": 0.8194,
+        "fps": 59613.85
+      },
+      "dinosaur": {
+        "mean_iou": 0.881,
+        "fps": 85931.6
+      },
+      "drone_across": {
+        "mean_iou": 0.7725,
+        "fps": 57689.78
+      },
+      "drone_flip": {
+        "mean_iou": 0.7622,
+        "fps": 67472.81
+      },
+      "drone1": {
+        "mean_iou": 0.6691,
+        "fps": 64167.59
+      },
+      "fernando": {
+        "mean_iou": 0.8351,
+        "fps": 73022.59
+      },
+      "fish1": {
+        "mean_iou": 0.8292,
+        "fps": 76791.28
+      },
+      "fish2": {
+        "mean_iou": 0.8266,
+        "fps": 80044.85
+      },
+      "fish3": {
+        "mean_iou": 0.8997,
+        "fps": 77487.82
+      },
+      "flamingo1": {
+        "mean_iou": 0.8505,
+        "fps": 67036.48
+      },
+      "frisbee": {
+        "mean_iou": 0.723,
+        "fps": 57442.37
+      },
+      "girl": {
+        "mean_iou": 0.9182,
+        "fps": 72807.18
+      },
+      "glove": {
+        "mean_iou": 0.6178,
+        "fps": 74180.84
+      },
+      "godfather": {
+        "mean_iou": 0.8467,
+        "fps": 77949.98
+      },
+      "graduate": {
+        "mean_iou": 0.805,
+        "fps": 76570.06
+      },
+      "gymnastics1": {
+        "mean_iou": 0.8125,
+        "fps": 89490.5
+      },
+      "gymnastics2": {
+        "mean_iou": 0.7385,
+        "fps": 65062.8
+      },
+      "gymnastics3": {
+        "mean_iou": 0.7064,
+        "fps": 71394.42
+      },
+      "hand": {
+        "mean_iou": 0.7545,
+        "fps": 89340.18
+      },
+      "handball1": {
+        "mean_iou": 0.7635,
+        "fps": 89305.08
+      },
+      "handball2": {
+        "mean_iou": 0.8032,
+        "fps": 74652.33
+      },
+      "helicopter": {
+        "mean_iou": 0.8713,
+        "fps": 70700.14
+      },
+      "iceskater1": {
+        "mean_iou": 0.878,
+        "fps": 84422.45
+      },
+      "iceskater2": {
+        "mean_iou": 0.8563,
+        "fps": 77939.5
+      },
+      "leaves": {
+        "mean_iou": 0.6385,
+        "fps": 66461.14
+      },
+      "matrix": {
+        "mean_iou": 0.7349,
+        "fps": 64233.41
+      },
+      "motocross1": {
+        "mean_iou": 0.7718,
+        "fps": 80398.45
+      },
+      "motocross2": {
+        "mean_iou": 0.7495,
+        "fps": 75016.4
+      },
+      "nature": {
+        "mean_iou": 0.9205,
+        "fps": 70455.94
+      },
+      "pedestrian1": {
+        "mean_iou": 0.6176,
+        "fps": 93635.38
+      },
+      "rabbit": {
+        "mean_iou": 0.771,
+        "fps": 79919.03
+      },
+      "racing": {
+        "mean_iou": 0.8986,
+        "fps": 77111.35
+      },
+      "road": {
+        "mean_iou": 0.8094,
+        "fps": 72478.07
+      },
+      "shaking": {
+        "mean_iou": 0.8924,
+        "fps": 77361.34
+      },
+      "sheep": {
+        "mean_iou": 0.913,
+        "fps": 78412.42
+      },
+      "singer2": {
+        "mean_iou": 0.9056,
+        "fps": 75881.33
+      },
+      "singer3": {
+        "mean_iou": 0.924,
+        "fps": 76878.27
+      },
+      "soccer1": {
+        "mean_iou": 0.8136,
+        "fps": 76970.06
+      },
+      "soccer2": {
+        "mean_iou": 0.4732,
+        "fps": 76772.56
+      },
+      "soldier": {
+        "mean_iou": 0.8737,
+        "fps": 73795.87
+      },
+      "tiger": {
+        "mean_iou": 0.7938,
+        "fps": 77516.58
+      },
+      "traffic": {
+        "mean_iou": 0.8385,
+        "fps": 75690.63
+      },
+      "wiper": {
+        "mean_iou": 0.8172,
+        "fps": 76786.31
+      },
+      "zebrafish1": {
+        "mean_iou": 0.6605,
+        "fps": 59101.42
+      }
+    }
+  }
+}
