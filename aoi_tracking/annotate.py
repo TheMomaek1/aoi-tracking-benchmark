@@ -60,33 +60,28 @@ def track_forward(make_tracker, frames, keys, labels):
 
 
 class Segment:
-    """The frames strictly between two labels, tracked from both sides."""
+    """The frames strictly between two labels, tracked from both sides.
 
-    def __init__(self, make_tracker, frames, a, b, labels, agree=0.5):
+    For each of those frames it holds four candidate outlines: `forward`, `backward`,
+    their `average`, and the `line` interpolated between the labels. `agreement` is the
+    IoU of the two tracks.
+    """
+
+    def __init__(self, make_tracker, frames, a, b, labels):
         self.a, self.b = a, b
-        self.pa, self.pb = labels(a), labels(b)
-        self.forward = propagate(make_tracker, frames, a, b, self.pa)
-        self.backward = propagate(make_tracker, frames, b, a, self.pb)
+        self.forward = propagate(make_tracker, frames, a, b, labels(a))
+        self.backward = propagate(make_tracker, frames, b, a, labels(b))
+        self.line = interpolate([0, b - a], {0: labels(a), b - a: labels(b)}.get, b - a + 1)[1:-1]
+        self.position = np.arange(1, b - a) / (b - a)
+        t = self.position[:, None, None]
+        aligned = np.array([align_corners(p, q) for p, q in zip(self.backward, self.forward)])
+        self.average = (1 - t) * self.forward + t * aligned.reshape(-1, 4, 2)
         self.agreement = polygon_iou(self.forward, self.backward) if b - a > 1 else np.zeros(0)
-        self.agree = agree
 
     @property
     def disagreement(self):
         """Expected number of badly placed frames."""
         return float((1 - self.agreement).sum())
-
-    def fused(self):
-        """Average where the two runs agree; trust the straight line where they do not."""
-        a, b = self.a, self.b
-        pb = align_corners(self.pb, self.pa)
-        out = np.empty_like(self.forward)
-        for i in range(b - a - 1):
-            t = (i + 1) / (b - a)
-            if self.agreement[i] >= self.agree:
-                out[i] = (1 - t) * self.forward[i] + t * align_corners(self.backward[i], self.forward[i])
-            else:
-                out[i] = (1 - t) * self.pa + t * pb
-        return out
 
     def split_at(self):
         """The frame to label next: the middle of the disagreement."""
@@ -94,37 +89,54 @@ class Segment:
         return self.a + 1 + int(np.searchsorted(mass, mass[-1] / 2))
 
 
-def assemble(segments, labels, n):
+def choose(forward, backward, average, line, agreement, position, gap, agree=0.5, long_gap=0):
+    """Pick one candidate per frame.
+
+    Where the tracks agree, take their average. Where they do not, take the straight
+    line if the labels are at most `long_gap` frames apart, else the track that started
+    from the nearer label. The candidates can be outlines or anything else per frame.
+    """
+    shape = (-1,) + (1,) * (np.ndim(average) - 1)
+    agrees = (np.asarray(agreement) >= agree).reshape(shape)
+    near_start = (np.asarray(position) <= 0.5).reshape(shape)
+    short = (np.broadcast_to(gap, np.shape(agreement)) <= long_gap).reshape(shape)
+    return np.where(agrees, average, np.where(short, line, np.where(near_start, forward, backward)))
+
+
+def assemble(segments, labels, n, **rule):
+    """Outlines for the whole video, from its segments."""
     out = np.empty((n, 4, 2))
     for s in segments:
         out[s.a], out[s.b] = labels(s.a), labels(s.b)
-        out[s.a + 1:s.b] = s.fused()
+        out[s.a + 1:s.b] = choose(s.forward, s.backward, s.average, s.line,
+                                  s.agreement, s.position, s.b - s.a, **rule)
     return out
 
 
+def segment_keys(segments):
+    return [segments[0].a] + [s.b for s in segments]
+
+
 def track_both_ways(make_tracker, frames, keys, labels):
-    segments = [Segment(make_tracker, frames, a, b, labels) for a, b in zip(keys, keys[1:])]
-    return assemble(segments, labels, len(frames))
+    """One segment for each pair of neighbouring labels."""
+    return [Segment(make_tracker, frames, a, b, labels) for a, b in zip(keys, keys[1:])]
 
 
-def ask_where_unsure(make_tracker, frames, budgets, labels, start=2):
-    """Spend labels one at a time on the segment whose two runs disagree the most.
+def ask_where_unsure(make_tracker, frames, budgets, labels):
+    """Spend labels one at a time on the segment whose two tracks disagree the most.
 
-    Returns {budget: (keys, polygons)}. Each budget extends the previous one, as it
-    would for a person who keeps labelling until the result is good enough.
+    Returns {budget: segments}. Each budget extends the previous one, as it would for a
+    person who keeps labelling until the result is good enough.
     """
     n = len(frames)
-    keys = uniform_keys(n, min(start, min(budgets)))
-    segments = [Segment(make_tracker, frames, a, b, labels) for a, b in zip(keys, keys[1:])]
+    segments = track_both_ways(make_tracker, frames, [0, n - 1], labels)
     results = {}
     for budget in sorted(budgets):
         while len(segments) + 1 < min(budget, n):
-            i = max(range(len(segments)), key=lambda j: segments[j].disagreement)
+            i = max((j for j, s in enumerate(segments) if s.b - s.a > 1),
+                    key=lambda j: segments[j].disagreement)
             s = segments[i]
-            if s.b - s.a < 2:
-                break
             m = s.split_at()
-            segments[i:i + 1] = [Segment(make_tracker, frames, s.a, m, labels),
-                                 Segment(make_tracker, frames, m, s.b, labels)]
-        results[budget] = ([segments[0].a] + [s.b for s in segments], assemble(segments, labels, n))
+            segments[i:i + 1] = track_both_ways(make_tracker, frames, [s.a, m, s.b], labels)
+        results[budget] = list(segments)
     return results
