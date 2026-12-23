@@ -105,14 +105,24 @@ def test_asking_where_unsure_spends_exactly_the_budget(budgets):
         return truth[i]
 
     results = annotate.ask_where_unsure(OpticalFlow, frames, budgets, labels)
-    for budget, (keys, polygons) in results.items():
-        assert len(keys) == budget
+    for budget, segments in results.items():
+        assert len(annotate.segment_keys(segments)) == budget
+        polygons = annotate.assemble(segments, labels, 30)
         assert g.polygon_iou(polygons, truth).mean() > 0.8
-    assert asked == set(results[max(budgets)][0])
+    assert asked == set(annotate.segment_keys(results[max(budgets)]))
 
 
 def test_new_label_goes_where_the_target_is_lost():
     frames, truth = video(n=40)
     hidden = [f if not 24 <= i < 32 else np.full_like(f, 100) for i, f in enumerate(frames)]
-    keys, _ = annotate.ask_where_unsure(CSRT, hidden, [3], lambda i: truth[i])[3]
-    assert 15 <= keys[1] <= 36
+    segments = annotate.ask_where_unsure(CSRT, hidden, [3], lambda i: truth[i])[3]
+    assert 15 <= annotate.segment_keys(segments)[1] <= 36
+
+
+def test_choose():
+    pick = lambda **rule: annotate.choose(
+        forward=np.full(4, 1), backward=np.full(4, 2), average=np.full(4, 3), line=np.full(4, 4),
+        agreement=np.array([0.9, 0.1, 0.1, 0.9]), position=np.array([0.2, 0.4, 0.6, 0.8]), gap=5, **rule)
+    assert pick().tolist() == [3, 1, 2, 3]
+    assert pick(long_gap=5).tolist() == [3, 4, 4, 3]
+    assert pick(agree=2).tolist() == [1, 1, 2, 2]
