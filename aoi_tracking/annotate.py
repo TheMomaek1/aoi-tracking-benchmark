@@ -89,12 +89,14 @@ class Segment:
         return self.a + 1 + int(np.searchsorted(mass, mass[-1] / 2))
 
 
-def choose(forward, backward, average, line, agreement, position, gap, agree=0.5, long_gap=0):
+def choose(forward, backward, average, line, agreement, position, gap, agree=0.3, long_gap=0):
     """Pick one candidate per frame.
 
     Where the tracks agree, take their average. Where they do not, take the straight
     line if the labels are at most `long_gap` frames apart, else the track that started
     from the nearer label. The candidates can be outlines or anything else per frame.
+
+    The defaults did best on the 15 dev videos, for both CSRT and NanoTrack.
     """
     shape = (-1,) + (1,) * (np.ndim(average) - 1)
     agrees = (np.asarray(agreement) >= agree).reshape(shape)
